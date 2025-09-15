@@ -34,7 +34,7 @@
     text-align: center;
     width: 100%;
     box-shadow: 0 0 20px rgba(0,0,0,0.1);
-    transition: transform 0.5s ease, opacity 0.5s ease;
+    transition: transform 0.8s ease, opacity 0.8s ease;
   }
 
   h2 {
@@ -74,7 +74,7 @@
     display: none;
     opacity: 0;
     transform: translateX(150%);
-    transition: transform 0.5s ease, opacity 0.5s ease;
+    transition: transform 0.8s ease, opacity 0.8s ease;
   }
 
   /* กล่องรูปภาพเลื่อนเข้า */
@@ -131,7 +131,7 @@
     font-weight: bold;
     font-size: 13px;
     opacity: 1;
-    transition: opacity 0.5s ease; /* กำหนดเวลา fade */
+    transition: opacity 0.8s ease; /* กำหนดเวลา fade */
     z-index: 10000;
 }
 
@@ -203,32 +203,30 @@
   if (user) {
     const loginContainer = document.getElementById('loginContainer');
     
-    loginContainer.style.transition = "all 0.8s ease";
     loginContainer.style.transform = "translateX(-150%)";
     loginContainer.style.opacity = "0";
 
     // fade-out bottom box
     const bottomBox = document.getElementById('bottomRightBox');
     bottomBox.classList.add('hidden-bottom');
-    setTimeout(() => bottomBox.style.display = 'none', 800);
-
     setTimeout(() => {
-        loginContainer.style.display = 'none';
+    loginContainer.style.display = 'none';
+    bottomBox.style.display = 'none';
 
-        const imageContainer = document.getElementById('imageContainer');
-        imageContainer.style.display = 'flex';
-        setTimeout(() => imageContainer.classList.add('show'), 50);
+    const imageContainer = document.getElementById('imageContainer');
+    imageContainer.style.display = 'flex';
+    setTimeout(() => imageContainer.classList.add('show'), 50);
 
-        const body = document.getElementById('pageBody');
-        body.style.backgroundImage = `url('${user.background}')`;
-        body.style.backgroundRepeat = "no-repeat";
-        body.style.backgroundSize = "cover";
-        body.style.backgroundPosition = "center";
+    const body = document.getElementById('pageBody');
+    body.style.backgroundImage = `url('${user.background}')`;
+    body.style.backgroundRepeat = "no-repeat";
+    body.style.backgroundSize = "cover";
+    body.style.backgroundPosition = "center";
 
-        const imageBox = document.getElementById('imageBox');
-        imageBox.querySelector('h2').textContent = user.greeting;
-        imageBox.querySelector('img').src = user.image;
-    }, 800);
+    const imageBox = document.getElementById('imageBox');
+    imageBox.querySelector('h2').textContent = user.greeting;
+    imageBox.querySelector('img').src = user.image;
+}, 800);
 
   } else {
   document.getElementById('errorBox').classList.remove('hidden');
